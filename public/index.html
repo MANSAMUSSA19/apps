@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Story Post Generator</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="generator-panel">
+            <h1 class="app-title">
+                <span class="heart-icon">♥</span>
+                Love Story Post Generator
+            </h1>
+            <p class="app-subtitle">Generate romantic animated posts for your social media</p>
+
+            <div class="form-group">
+                <label for="theme">Post Theme</label>
+                <input
+                    type="text"
+                    id="theme"
+                    placeholder="e.g. two hearts that find each other, love at first sight..."
+                    value="two hearts begin a story"
+                />
+            </div>
+
+            <div class="form-group">
+                <label for="language">Language</label>
+                <select id="language">
+                    <option value="english">🇬🇧 English</option>
+                    <option value="french">🇫🇷 Français</option>
+                </select>
+            </div>
+
+            <div class="quick-themes">
+                <p>Quick themes:</p>
+                <div class="theme-tags">
+                    <button class="theme-tag" onclick="setTheme('love at first sight')">💕 First sight</button>
+                    <button class="theme-tag" onclick="setTheme('destiny and soulmates')">✨ Destiny</button>
+                    <button class="theme-tag" onclick="setTheme('romantic sunset')">🌅 Sunset</button>
+                    <button class="theme-tag" onclick="setTheme('promise of eternal love')">💍 Eternal</button>
+                    <button class="theme-tag" onclick="setTheme('two hearts beating as one')">❤️ Two hearts</button>
+                    <button class="theme-tag" onclick="setTheme('love story animation')">🎬 Animation</button>
+                </div>
+            </div>
+
+            <button class="generate-btn" id="generateBtn" onclick="generatePost()">
+                <span class="btn-icon">✨</span>
+                Generate Post
+            </button>
+
+            <div class="loading" id="loading">
+                <div class="loading-spinner"></div>
+                <p>Creating your romantic post...</p>
+            </div>
+        </div>
+
+        <div class="preview-panel">
+            <h2 class="preview-title">Post Preview</h2>
+
+            <div class="phone-frame">
+                <div class="phone-screen">
+                    <div class="tiktok-header">
+                        <span class="header-back">‹</span>
+                        <span class="header-search">🔍 Animation Videos</span>
+                        <span class="header-search-btn">Search</span>
+                    </div>
+
+                    <div class="video-content" id="videoContent">
+                        <div class="sunset-background">
+                            <div class="sun"></div>
+                            <div class="water"><div class="wave"></div></div>
+                            <div class="mountains">
+                                <div class="mountain mountain-left"></div>
+                                <div class="mountain mountain-right"></div>
+                            </div>
+                            <div class="sparkles">
+                                <span class="sparkle" style="left:15%;top:70%;animation-delay:0s">✦</span>
+                                <span class="sparkle" style="left:25%;top:75%;animation-delay:0.5s">✦</span>
+                                <span class="sparkle" style="left:70%;top:72%;animation-delay:1s">✦</span>
+                                <span class="sparkle" style="left:80%;top:68%;animation-delay:1.5s">✦</span>
+                            </div>
+                        </div>
+
+                        <div class="hearts-container">
+                            <div class="heart heart-big">♥</div>
+                            <div class="heart heart-small">♥</div>
+                        </div>
+
+                        <div class="title-overlay">
+                            <span id="postTitle" class="post-title-text">two hearts<br>begin a story</span>
+                        </div>
+
+                        <div class="comment-overlay">
+                            <div class="comment-avatar"></div>
+                            <div class="comment-text">
+                                <span class="comment-author">Lorene Monroe</span>
+                                <span class="comment-content" id="commentText">that's so sweet looks like you and 🙏🙏😇💌</span>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-actions">
+                            <div class="action-item">
+                                <div class="channel-avatar"><span>♥</span></div>
+                            </div>
+                            <div class="action-item">
+                                <div class="action-icon like-icon">♥</div>
+                                <span class="action-count" id="likesCount">80</span>
+                            </div>
+                            <div class="action-item">
+                                <div class="action-icon">💬</div>
+                                <span class="action-count" id="commentsCount">18</span>
+                            </div>
+                            <div class="action-item">
+                                <div class="action-icon">🔖</div>
+                                <span class="action-count">13</span>
+                            </div>
+                            <div class="action-item">
+                                <div class="action-icon">•••</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="post-info">
+                        <div class="post-meta">
+                            <span class="username" id="postUsername">@sunsetlovestories7</span>
+                            <span class="post-time">· 3:16</span>
+                        </div>
+                        <p class="post-description" id="postDescription">
+                            If you believe in love, destiny, and beautiful animated stories, this channel is for y... <span class="more">more</span>
+                        </p>
+                        <div class="search-tag">
+                            <span>🔍</span>
+                            <span id="searchTag">Search · love story animation</span>
+                            <span>›</span>
+                        </div>
+                    </div>
+
+                    <div class="bottom-bar">
+                        <span class="views-count" id="viewsCount">▷ 2000 views</span>
+                        <button class="privacy-btn">Privacy settings</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="post-card" id="postCard">
+                <div class="post-card-content">
+                    <div class="post-card-title" id="cardTitle">Generate a post to see the preview ✨</div>
+                    <div class="post-card-desc" id="cardDesc"></div>
+                    <div class="post-card-hashtags" id="cardHashtags"></div>
+                </div>
+                <button class="copy-btn" id="copyBtn" onclick="copyPost()" style="display:none">
+                    📋 Copy post
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
